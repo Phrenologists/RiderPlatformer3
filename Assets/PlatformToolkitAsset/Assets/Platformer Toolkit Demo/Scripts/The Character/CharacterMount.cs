@@ -12,7 +12,7 @@ namespace GMTK.PlatformerToolkit {
         [SerializeField] private float dismountJumpForce = 8f;
 
         [Header("References")]
-        [SerializeField] private PlayerInput playerInput;
+        [SerializeField] public PlayerInput playerInput;
         [SerializeField] private characterMovement mountMovement;
         [SerializeField] private characterJump mountJump;
 
@@ -53,16 +53,24 @@ namespace GMTK.PlatformerToolkit {
         
         public bool IsMounted => isMounted;
         
-        public Rigidbody2D GetPlayerBody() {
+        public Rigidbody2D GetPlayerBody() 
+        {
             return playerBody;
         }
+
+        private void CalculateFatAss() 
+        {
+            string x = "zzzz";
+        }
         
-        public void RotatePlayer(float angle) {
+        public void RotatePlayer(float angle) 
+        {
             if (player == null) return;
             player.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
-        private void Start() {
+        private void Start() 
+        {
             var playerObj = GameObject.FindWithTag("Player");
             player = playerObj.transform;
             playerBody = playerObj.GetComponent<Rigidbody2D>();
@@ -111,6 +119,21 @@ namespace GMTK.PlatformerToolkit {
 
         public void OnMount(InputAction.CallbackContext context) {
             if (!context.started) return;
+            
+            var miniPowerup = PowerupManager.Instance?.ActivePowerup as MiniPowerup;
+            if (miniPowerup != null && miniPowerup.IsMini) {
+                if (miniPowerup.IsBeingCarried) {
+                    // Already carrying — throw it
+                    miniPowerup.Throw();
+                } else if (!isMounted) {
+                    // Not carrying and not mounted — pick it up
+                    miniPowerup.PickUp();
+                } else {
+                    // Mounted on mini mount — dismount normally
+                    Dismount();
+                }
+                return;
+            }
 
             if (!isMounted) {
                 TryMount();
@@ -260,7 +283,10 @@ namespace GMTK.PlatformerToolkit {
             isCharging = true;
 
             // Drive the mount directly, bypassing characterMovement
-            mountBody.velocity = new Vector2(chargeDirection * mountedDashSpeed, 0);
+            if(mountBody.bodyType == RigidbodyType2D.Dynamic)
+            {
+                mountBody.velocity = new Vector2(chargeDirection * mountedDashSpeed, 0);
+            }
             mountHurt.isCharging = true;
             
             //Debug.Log(mountHurt.isCharging);

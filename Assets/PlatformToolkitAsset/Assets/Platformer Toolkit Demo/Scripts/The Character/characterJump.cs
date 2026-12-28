@@ -68,6 +68,8 @@ namespace GMTK.PlatformerToolkit {
         public Vector2 externalJumpDirection = Vector2.up;
         public bool useExternalJumpDirection = false;
 
+        public bool forceJumpNextFrame;
+
         void Awake() {
             //Find the character's Rigidbody and ground detection and juice scripts
 
@@ -104,7 +106,7 @@ namespace GMTK.PlatformerToolkit {
             }
         }
         
-        private void TryDropThrough() {
+        public void TryDropThrough() {
             Vector3 offset = ground.colliderOffset;
             float length = ground.groundLength;
             
@@ -267,14 +269,18 @@ namespace GMTK.PlatformerToolkit {
 
             //Set the character's Rigidbody's velocity
             //But clamp the Y variable within the bounds of the speed limit, for the terminal velocity assist option
-            body.velocity = new Vector3(velocity.x, Mathf.Clamp(velocity.y, -speedLimit, 100));
+            if(body.bodyType == RigidbodyType2D.Dynamic)
+            {
+                body.velocity = new Vector3(velocity.x, Mathf.Clamp(velocity.y, -speedLimit, 100));
+            }
         }
 
         private void DoAJump() {
 
             //Create the jump, provided we are on the ground, in coyote time, or have a double jump available
-            if (onGround || (coyoteTimeCounter > 0.03f && coyoteTimeCounter < coyoteTime) || canJumpAgain) {
+            if (onGround || (coyoteTimeCounter > 0.03f && coyoteTimeCounter < coyoteTime) || canJumpAgain || forceJumpNextFrame) {
                 desiredJump = false;
+                forceJumpNextFrame = false;
                 jumpBufferCounter = 0;
                 coyoteTimeCounter = 0;
 
@@ -297,6 +303,7 @@ namespace GMTK.PlatformerToolkit {
                 if (useExternalJumpDirection) {
                     // Jump away from the surface
                     velocity += externalJumpDirection.normalized * jumpSpeed;
+                    //Debug.Log("External velocity jump");
                 } else {
                     velocity.y += jumpSpeed;
                 }
@@ -312,6 +319,12 @@ namespace GMTK.PlatformerToolkit {
                 //If we don't have a jump buffer, then turn off desiredJump immediately after hitting jumping
                 desiredJump = false;
             }
+        }
+        
+        public void TriggerJump() {
+            desiredJump = true;
+            pressingJump = true;
+            //Debug.Log("[characterJump] TriggerJump called");
         }
         public void CancelJump() {
             currentlyJumping = false;

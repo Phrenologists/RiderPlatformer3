@@ -33,8 +33,14 @@ namespace GMTK.PlatformerToolkit {
 
         // Wire to PowerupButton input action in InputManager
         public void OnPowerupButton(InputAction.CallbackContext context) {
-            if (!context.started) return;
-            ActivePowerup?.UseButton();
+            if (context.started) {
+                ActivePowerup?.UseButton();
+                Debug.Log("[PowerupManager] Button started");
+            }
+            if (context.canceled) {
+                ActivePowerup?.ReleaseButton();
+                Debug.Log("[PowerupManager] Button canceled");
+            }
         }
 
         // ── Powerup Lifecycle ─────────────────────────────────────────────
@@ -42,6 +48,10 @@ namespace GMTK.PlatformerToolkit {
         public void CollectPowerup(MountPowerup newPowerup) {
             // Replace existing powerup if any
             if (ActivePowerup != null) {
+                if (ActivePowerup is MiniPowerup miniPowerup
+                    && miniPowerup.IsBeingCarried) {
+                    miniPowerup.Throw();
+                }
                 ActivePowerup.Deactivate();
                 Destroy(ActivePowerup);
             }
@@ -60,13 +70,20 @@ namespace GMTK.PlatformerToolkit {
             ActivePowerup.Deactivate();
             Destroy(ActivePowerup);
             ActivePowerup = null;
-
+            mountJump.useExternalJumpDirection = false;
             PowerupUI.Instance?.HidePowerup();
         }
         
         public void OnJumpStateChanged(bool held) {
+            //Might neeed to get rid of this return statement if something doesn't work
+            if (!held) return;
+            
             if (ActivePowerup is FlightPowerup flightPowerup) {
                 flightPowerup.OnJumpHeld(held);
+            }
+            if (ActivePowerup is StickyPowerup stickyPowerup) {
+                stickyPowerup.OnJumpPressed();
+                return;
             }
         }
 
