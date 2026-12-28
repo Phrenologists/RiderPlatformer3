@@ -190,6 +190,7 @@ namespace GMTK.PlatformerToolkit
             if (ShouldStickToLeftWall(rot, dirX, dirY,
                     rightHit, leftHit, downHit, upHit))
             {
+                //Debug.Break();
                 mountJump.useExternalJumpDirection = true;
                 jumpDir = Vector2.right;
                 mountMovement.enabled = false;
@@ -253,24 +254,40 @@ namespace GMTK.PlatformerToolkit
             if (rot == 270 && stuckToSurface) return false;
 
             // Mid-air and left ray hits
-            if (isInAir && leftHit) return true;
+            if (isInAir && leftHit) 
+            {
+                Debug.Log("1");
+                return true;
+            }
 
             // On floor (0), moving left, left ray hits
-            if (rot == 0 && dirX < 0 && leftHit) return true;
+            if (rot == 0 && dirX < 0 && leftHit) 
+            {
+                Debug.Log("2");
+                return true; 
+            }
 
             // On floor (0), moving right, down ray loses contact
             //if (rot == 0 && dirX > 0 && !downHit && stuckToSurface) return true;
 
             // On ceiling (180), moving left, left ray hits
-            if (rot == 180 && dirX < 0 && leftHit) return true;
+            if (rot == 180 && dirX < 0 && leftHit) 
+            {
+                Debug.Log("3");
+                return true; 
+            }
 
             // On ceiling (180), moving right, down ray loses contact
             // (down ray in ceiling context = away from ceiling)
             //if (rot == 180 && dirX > 0 && !downHit && stuckToSurface) return true;
             
-            if(rot == 270 && shouldStickToSurface) return true;
+            if(rot == 270 && shouldStickToSurface) 
+            {
+                Debug.Log("4");
+                return true; 
+            }
             
-            if(rot == 0 && dirX > 0 && !downHit)
+            if(rot == 0 && dirX < 0 && !downHit)
             {
                 Debug.Log("[StickyPowerup] Turn to left");
                 return true;

@@ -53,16 +53,24 @@ namespace GMTK.PlatformerToolkit {
         
         public bool IsMounted => isMounted;
         
-        public Rigidbody2D GetPlayerBody() {
+        public Rigidbody2D GetPlayerBody() 
+        {
             return playerBody;
         }
+
+        private void CalculateFatAss() 
+        {
+            string x = "zzzz";
+        }
         
-        public void RotatePlayer(float angle) {
+        public void RotatePlayer(float angle) 
+        {
             if (player == null) return;
             player.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
-        private void Start() {
+        private void Start() 
+        {
             var playerObj = GameObject.FindWithTag("Player");
             player = playerObj.transform;
             playerBody = playerObj.GetComponent<Rigidbody2D>();
