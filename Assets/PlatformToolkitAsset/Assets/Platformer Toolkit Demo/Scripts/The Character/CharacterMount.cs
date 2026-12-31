@@ -24,6 +24,7 @@ namespace GMTK.PlatformerToolkit {
 
         [Header("Unmounted Charge")]
         [SerializeField] private float unmountedChargeSpeed = 15f;
+        [SerializeField] private float unmountedWindupDuration = 0.2f;
 
         // Cached player references
         private Transform player;
@@ -102,10 +103,8 @@ namespace GMTK.PlatformerToolkit {
                     break;
 
                 case ChargeState.Charging:
-                if(isMounted)
-                {
                     HandleCharging();
-                }
+                
                     break;
 
                 case ChargeState.Idle:
@@ -314,20 +313,47 @@ namespace GMTK.PlatformerToolkit {
             // LB and RB can cancel each other out if both held — last press wins
             // since they map to fixed directions this is intentional
             if (unmountedChargeLeft && !unmountedChargeRight) {
-                mountMovement.enabled = false;
-                mountBody.velocity = new Vector2(-unmountedChargeSpeed,0f);
+                chargeTimer -= Time.fixedDeltaTime;
+
+                // Hold still during windup
+                mountBody.velocity = Vector2.zero;
+
                 mountBody.gravityScale = 0;
-                isCharging = true;
+
+                if (chargeTimer <= 0f)
+                {
+                    // Windup finished — begin the actual dash
+                    //chargeTimer = mountedDashDuration;
+                    mountMovement.enabled = false;
+                    mountBody.velocity = new Vector2(-unmountedChargeSpeed, 0f);
+                    mountBody.gravityScale = 0;
+                    isCharging = true;
+                }
+                
                 //chargeState = ChargeState.Charging;
-            } else if (unmountedChargeRight && !unmountedChargeLeft) {
-                mountMovement.enabled = false;
-                mountBody.velocity = new Vector2(unmountedChargeSpeed, 0f);
+            } else if (unmountedChargeRight && !unmountedChargeLeft) 
+            {
+                chargeTimer -= Time.fixedDeltaTime;
+
+                // Hold still during windup
+                mountBody.velocity = Vector2.zero;
+
                 mountBody.gravityScale = 0;
-                isCharging = true;
+
+                if (chargeTimer <= 0f)
+                {
+                    // Windup finished — begin the actual dash
+                    //chargeTimer = mountedDashDuration;
+                    mountMovement.enabled = false;
+                    mountBody.velocity = new Vector2(unmountedChargeSpeed, 0f);
+                    mountBody.gravityScale = 0;
+                    isCharging = true;
+                }
                 //chargeState = ChargeState.Charging;
             } else {
                 // Neither or both held — hand control back to characterMovement
                 mountMovement.enabled = true;
+                chargeTimer = mountedDashDuration;
             }
             mountHurt.isCharging = (unmountedChargeLeft || unmountedChargeRight);
         }
@@ -335,8 +361,8 @@ namespace GMTK.PlatformerToolkit {
         // ─── Destructible Objects ────────────────────────────────────────
 
         private void OnCollisionEnter2D(Collision2D collision) {
-            //if (isCharging == false) return;
-            if (chargeState != ChargeState.Charging) return;
+            if (isCharging == false) return;
+            //if (chargeState != ChargeState.Charging) return;
 
 
             if (collision.gameObject.CompareTag("Destructible"))

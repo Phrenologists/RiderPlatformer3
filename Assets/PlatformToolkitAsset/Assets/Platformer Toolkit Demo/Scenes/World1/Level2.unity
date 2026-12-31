@@ -356,7 +356,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 28668790}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 625.93, y: -9.415419, z: -7.862212}
+  m_LocalPosition: {x: 645.8, y: 13.174458, z: -7.862212}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1271656925}
@@ -657,7 +657,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7572532868009218539, guid: ff7f6f97e2e85674988eba16c26e7022, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7572532868009218548, guid: ff7f6f97e2e85674988eba16c26e7022, type: 3}
       propertyPath: m_RootOrder
@@ -1327,11 +1327,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4354927199379051922, guid: 70f1bf7b1f3fe2340a15adfb2b4054ff, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 625.93
+      value: 645.8
       objectReference: {fileID: 0}
     - target: {fileID: 4354927199379051922, guid: 70f1bf7b1f3fe2340a15adfb2b4054ff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.889876
+      value: 11.7
       objectReference: {fileID: 0}
     - target: {fileID: 4354927199379051922, guid: 70f1bf7b1f3fe2340a15adfb2b4054ff, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3443,6 +3443,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4503842653974870839, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
+      propertyPath: moveOffset.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4503842653974870840, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
       propertyPath: m_Name
       value: WeightButton1
@@ -3473,7 +3477,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4503842653974870843, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.025
+      value: -15.793
       objectReference: {fileID: 0}
     - target: {fileID: 4503842653974870843, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4124,6 +4128,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WeightButton 2
       objectReference: {fileID: 0}
+    - target: {fileID: 4503842653974870840, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 4503842653974870842, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -4154,7 +4162,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4503842653974870843, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -19.05
+      value: -18.841
       objectReference: {fileID: 0}
     - target: {fileID: 4503842653974870843, guid: 763895bfc4dc66743b50e5331e58c529, type: 3}
       propertyPath: m_LocalPosition.z
@@ -11316,7 +11324,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1838443544}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 628.83, y: -11.46, z: -1.98}
+  m_LocalPosition: {x: 648.7, y: 11.129876, z: -1.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 18312594}
@@ -16486,7 +16494,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2019682816}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 625.93, y: -9.415419, z: -7.862212}
+  m_LocalPosition: {x: 645.8, y: 13.174458, z: -7.862212}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 133883317}
